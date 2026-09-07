@@ -1,7 +1,5 @@
 import streamlit as st
-import pandas as pd
 from babel.numbers import format_decimal
-
 from help import data_computations, get_data, init_state, render_filters, integer_metric_card, currency_metric_card
 
 df = get_data()
@@ -32,30 +30,30 @@ if "previous_metrics" not in st.session_state:
     st.session_state.previous_metrics = current_metrics.copy()
 
 
-transaction_delta = (
+transaction_delta = format_decimal((
     current_metrics["transaction_number"]
     - st.session_state.previous_metrics["transaction_number"]
-)
+))
 
 volume_delta = (
     current_metrics["transaction_volume"]
     - st.session_state.previous_metrics["transaction_volume"]
 )
 
-daily_delta = (
+daily_delta = format_decimal((
     current_metrics["average_daily_transactions"]
     - st.session_state.previous_metrics["average_daily_transactions"]
-)
+))
 
-monthly_delta = (
+monthly_delta = format_decimal((
     current_metrics["average_monthly_transactions"]
     - st.session_state.previous_metrics["average_monthly_transactions"]
-)
+))
 
-user_delta = (
+user_delta = format_decimal((
     current_metrics["user_count"]
     -st.session_state.previous_metrics["user_count"]
-)
+))
 
 
 col1, col2, col3 = st.columns([1, 1.5, 1])
