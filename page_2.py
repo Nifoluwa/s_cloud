@@ -1,7 +1,6 @@
 import streamlit as st
-import pandas as pd
 import plotly.express as px
-from help import data_computations, get_data, init_state, render_filters, graph_computations
+from help import get_data, init_state, render_filters, graph_computations
 
 df = get_data()
 
@@ -52,7 +51,9 @@ with right_column_two:
 
         st.plotly_chart(fig, use_container_width=True)
 
-ID = st.text_input("Enter a transaction ID:")
+unique_id = sorted(list(df["Transaction ID"].unique()))
+
+ID = st.selectbox("Select a transaction ID:", unique_id)
 
 st.dataframe(df[df["Transaction ID"] == ID ])
 
